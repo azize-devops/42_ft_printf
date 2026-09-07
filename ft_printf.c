@@ -1,18 +1,17 @@
-/* ************************************************************************************** */
-/*                                                                                        */
-/*                                                                   :::      ::::::::    */
-/*   ft_printf.c                                                   :+:      :+:    :+:    */
-/*                                                               +:+ +:+         +:+      */
-/*   By: azdursun <azdursun@student.42istanbul.com.tr>         +#+  +:+       +#+         */
-/*                                                           +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/07 16:43:23 by azdursun                     #+#    #+#              */
-/*   Updated: 2026/09/07 16:43:23 by azdursun                    ###   ########.tr        */
-/*                                                                                        */
-/* ************************************************************************************** */
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: azdursun <azdursun@student.42istanbul.com  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/08 01:35:09 by azdursun          #+#    #+#             */
+/*   Updated: 2026/09/08 01:35:11 by azdursun         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "ft_printf.h"
- 
+
 static int	ft_put_literal(char spec)
 {
 	if (ft_put_char('%') < 0)
@@ -21,7 +20,7 @@ static int	ft_put_literal(char spec)
 		return (-1);
 	return (2);
 }
- 
+
 static int	ft_dispatch(char spec, va_list *ap)
 {
 	if (spec == 'c')
@@ -42,7 +41,7 @@ static int	ft_dispatch(char spec, va_list *ap)
 		return (ft_put_char('%'));
 	return (ft_put_literal(spec));
 }
- 
+
 static int	ft_consume(const char *fmt, size_t *i, va_list *ap)
 {
 	if (fmt[*i] == '%')
@@ -55,14 +54,14 @@ static int	ft_consume(const char *fmt, size_t *i, va_list *ap)
 	*i += 1;
 	return (ft_put_char(fmt[*i - 1]));
 }
- 
+
 int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
 	size_t	i;
 	int		total;
 	int		step;
- 
+
 	if (!format)
 		return (-1);
 	i = 0;
