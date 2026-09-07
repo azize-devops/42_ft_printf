@@ -12,7 +12,7 @@
 
 
 #include "ft_printf.h"
-
+ 
 static int	ft_put_literal(char spec)
 {
 	if (ft_put_char('%') < 0)
@@ -21,7 +21,7 @@ static int	ft_put_literal(char spec)
 		return (-1);
 	return (2);
 }
-
+ 
 static int	ft_dispatch(char spec, va_list *ap)
 {
 	if (spec == 'c')
@@ -42,25 +42,27 @@ static int	ft_dispatch(char spec, va_list *ap)
 		return (ft_put_char('%'));
 	return (ft_put_literal(spec));
 }
-
+ 
 static int	ft_consume(const char *fmt, size_t *i, va_list *ap)
 {
-	if (fmt[*i] == '%' && fmt[*i + 1] != '\0')
+	if (fmt[*i] == '%')
 	{
+		if (fmt[*i + 1] == '\0')
+			return (-1);
 		*i += 2;
 		return (ft_dispatch(fmt[*i - 1], ap));
 	}
 	*i += 1;
 	return (ft_put_char(fmt[*i - 1]));
 }
-
+ 
 int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
 	size_t	i;
 	int		total;
 	int		step;
-
+ 
 	if (!format)
 		return (-1);
 	i = 0;
