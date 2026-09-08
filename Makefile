@@ -5,10 +5,7 @@ CFLAGS		= -Wall -Wextra -Werror
 AR			= ar rcs
 RM			= rm -rf
  
-SRCS		= ft_printf.c \
-              ft_output.c \
-			  ft_numbers.c
-			  
+SRCS		= ft_printf.c ft_output.c ft_numbers.c
 OBJS		= $(SRCS:.c=.o)
  
 all: $(NAME)
